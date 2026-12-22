@@ -8,4 +8,4 @@ Before every commit that changes the page, run `npm run lastmod` and include the
 
 ## Copy rules
 
-No em dashes. No personal names in copy or metadata. The brand is written "Point7".
+No em dashes. No personal names in copy or metadata. The brand is written "Point7". The name is always written "aegos" in lowercase, also at the start of a sentence.

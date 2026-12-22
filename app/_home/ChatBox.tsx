@@ -54,7 +54,7 @@ export function ChatBox() {
       className="pointer-events-none select-none rounded-[14px] border border-line bg-chat p-5 text-left"
     >
       <div className="min-h-[104px] text-[18px] leading-normal text-ink sm:text-[20px]">
-        Hey Aegos, {text.slice(0, typed)}
+        Hey aegos, {text.slice(0, typed)}
         {!reduced && <span className="absolute mt-[0.2em] h-[1.15em] w-[2px] bg-accent" />}
         {/* The untyped rest holds its place, so words never jump to the next line. */}
         <span className="invisible">{text.slice(typed)}</span>

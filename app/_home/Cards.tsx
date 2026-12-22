@@ -66,7 +66,7 @@ export function Cards() {
             <>
               Read this first.
               <span className="mt-2 block w-fit rounded-md border border-[#4a4a4a] px-2 py-1 font-mono text-[12px] text-ink-2">
-                Aegos brain
+                aegos brain
               </span>
             </>
           }

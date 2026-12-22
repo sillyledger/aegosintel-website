@@ -10,7 +10,7 @@ export function Hero() {
       </h1>
       <p className="mx-auto mt-5 max-w-[800px] text-balance text-[18px] leading-[1.55] text-ink-2">
         {
-          "Aegos is a personal experiment, built only for me. It knows how I work, what I've decided and what I've learned, and I can take it to any AI tool instead of starting over."
+          "aegos is a personal experiment, built only for me. It knows how I work, what I've decided and what I've learned, and I can take it to any AI tool instead of starting over."
         }
       </p>
 
@@ -19,7 +19,7 @@ export function Hero() {
       </div>
 
       <p className="mt-[30px] text-[17px] text-ink">
-        Aegos can suggest changes, but nothing is saved until I approve it.
+        aegos can suggest changes, but nothing is saved until I approve it.
       </p>
     </section>
   );

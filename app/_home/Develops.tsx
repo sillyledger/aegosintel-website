@@ -44,7 +44,7 @@ export function Develops() {
           It develops itself.
         </h2>
         <p className="mt-3 text-[16px] leading-normal text-ink-2">
-          Aegos notices patterns in how I work and writes its own updates to the brain. Each one I approve becomes part
+          aegos notices patterns in how I work and writes its own updates to the brain. Each one I approve becomes part
           of what it knows.
         </p>
       </div>
@@ -55,7 +55,7 @@ export function Develops() {
         className="pointer-events-none grid select-none grid-cols-1 gap-[14px] sm:grid-cols-2"
       >
         <div className={box}>
-          <div className="text-[14px] font-medium text-ink">Aegos noticed a pattern</div>
+          <div className="text-[14px] font-medium text-ink">aegos noticed a pattern</div>
           <div className="mt-1.5 text-[13.5px] leading-snug text-ink-2">Long sentences get cut from every draft.</div>
           <div className="mt-3 font-mono text-[12.5px] text-accent">+ Keep sentences short.</div>
           <div className="mt-4 flex gap-2 text-[12.5px] font-medium">
