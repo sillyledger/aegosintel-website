@@ -9,7 +9,7 @@ export function Chevron({ className = "" }: { className?: string }) {
 export function ArrowUp({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25" stroke="#ececec" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 13V3.5M3.75 7.5 8 3.25l4.25 4.25" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

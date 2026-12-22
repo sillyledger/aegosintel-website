@@ -18,8 +18,8 @@ const plex = IBM_Plex_Sans({
   weight: ["400", "500"],
 });
 
-const title = "Aegos";
-const description = "A personal AI brain for the creator. An experiment by Point7.";
+const title = "Aegos, a personal experiment by Point7";
+const description = "A personal AI brain I'm building for my own use. An experiment by Point7, not a product.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aegosintel.com"),
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://www.aegosintel.com",
-    siteName: title,
+    siteName: "Aegos",
     title,
     description,
   },
