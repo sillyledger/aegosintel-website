@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
 export const sources = {
-  "/": ["app/page.tsx", "app/_home", "app/layout.tsx", "app/globals.css", "app/icon.svg"],
+  "/": ["app/page.tsx", "app/_home", "app/layout.tsx", "app/globals.css", "app/icon.svg", "app/fonts", "lib/brickBrain.js"],
 };
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();

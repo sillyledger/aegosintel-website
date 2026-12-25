@@ -1,40 +1,36 @@
-@import "tailwindcss";
+@font-face { font-family: Geist; font-weight: 600; font-display: swap; src: url("./fonts/geist-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("./fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("./fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
 
-:root {
-  --bg: #161616;
-  --panel: #1c1c1c;
-  --chat: #242424;
-  --line: #2e2e2e;
-  --text: #ececec;
-  --text-2: #a3a3a3;
-  --text-3: #868686;
-  --accent: #7d97ff;
-  --btn: #f4f4f4;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111113;font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{display:flex;justify-content:space-between;align-items:center;height:80px;padding:0 32px}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px Geist,system-ui,sans-serif;letter-spacing:-.03em}
+header a{color:#6F6F78;text-decoration:none;font-size:15px;border-bottom:1px solid #D4D4D8}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:756px;height:calc(100svh - 80px);min-height:420px;margin:0 auto;padding:0 18px 126px}
+h1{font:600 clamp(34px,4.6vw,60px)/1.1 Geist,system-ui,sans-serif;letter-spacing:-.045em;text-align:center;margin-bottom:28px;text-wrap:balance;width:max-content;max-width:94vw;padding:6px 36px}
+.box{width:100%;background:#fff;border:1px solid #E4E4E7;border-radius:20px;padding:18px 16px 12px 22px;box-shadow:0 22px 56px -28px rgba(17,17,19,.3)}
+textarea{width:100%;border:0;outline:0;resize:none;height:58px;font:400 18px/1.5 "IBM Plex Sans",system-ui,sans-serif;background:transparent}
+.bar{display:flex;align-items:center;gap:18px;color:#6F6F78;font-size:14px}
+.bar button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar .send{margin-left:auto;width:38px;height:38px;border-radius:11px;background:#111113;color:#fff;font-size:18px}
+.note{margin-top:16px;color:#2D2D32;font-size:15px;text-align:center}
+footer{text-align:center;color:#9A9AA3;font-size:13px;padding:32px 18px 44px}
+canvas{display:block;width:100%;height:100%}
+.scene{position:relative;height:540svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.step{position:absolute;left:6vw;top:50%;width:min(400px,86vw);transform:translateY(-50%);opacity:0;pointer-events:none}
+.step i{display:block;width:44px;height:22px;border-radius:5px;background:var(--c);margin-bottom:26px;position:relative;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.step i::before,.step i::after{content:"";position:absolute;top:-7px;left:6px;width:13px;height:7px;border-radius:4px 4px 0 0;background:var(--c)}
+.step i::after{left:25px}
+.step h2{font:600 clamp(34px,4.4vw,60px)/1.05 Geist,system-ui,sans-serif;letter-spacing:-.045em;margin-bottom:18px}
+.step p{font-size:19px;line-height:1.6;color:#2D2D32}
+.s0{--c:#8E8E98}.s1{--c:#17171B}.s2{--c:#5E5E68}.s3{--c:#303037}
+@media(max-width:860px){.step{top:auto;bottom:5svh;left:7vw;transform:none}.step i{margin-bottom:18px}.step p{font-size:16px}}
+@media(max-width:600px){h1{padding:6px 12px}}
 
-@theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-chat: var(--chat);
-  --color-line: var(--line);
-  --color-ink: var(--text);
-  --color-ink-2: var(--text-2);
-  --color-ink-3: var(--text-3);
-  --color-accent: var(--accent);
-  --color-btn: var(--btn);
-  --font-heading: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-sans: var(--font-plex), system-ui, sans-serif;
-}
-
-html {
-  color-scheme: dark;
-  background: var(--bg);
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-plex), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+/* Without WebGL: no canvas, all four steps as stacked text. */
+.scene.flat{height:auto}
+.flat .pin{position:static;height:auto;overflow:visible}
+.flat canvas{display:none}
+.flat .step{position:static;transform:none;opacity:1;pointer-events:auto;margin:0 auto 64px}

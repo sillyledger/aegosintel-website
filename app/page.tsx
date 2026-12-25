@@ -1,20 +1,18 @@
 import { TopBar } from "./_home/TopBar";
-import { Hero } from "./_home/Hero";
-import { Cards } from "./_home/Cards";
-import { NotAProduct } from "./_home/NotAProduct";
+import { ChatBox } from "./_home/ChatBox";
+import { Scene } from "./_home/Scene";
 
 export default function Home() {
   return (
     <>
       <TopBar />
       <main>
-        <Hero />
-        <Cards />
-        <NotAProduct />
+        <h1>One brain for every AI I use.</h1>
+        <ChatBox />
+        <p className="note">aegos can suggest changes, but nothing is saved until I approve it.</p>
       </main>
-      <footer className="mx-auto w-full max-w-[1180px] px-5 pb-10 pt-12 text-[14px] text-ink-3 sm:px-8">
-        © 2026 Point7
-      </footer>
+      <Scene />
+      <footer>A personal experiment, built only for me.</footer>
     </>
   );
 }

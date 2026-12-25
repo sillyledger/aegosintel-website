@@ -1,79 +1,66 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Chevron } from "./icons";
-import { useReducedMotion } from "./useReducedMotion";
+
+const PREFIX = "Hey aegos, ";
 
 const COMMANDS = [
-  { text: "what did I decide about the new landing page?", model: "Claude" },
+  { text: "plan my week around what's still open.", model: "Claude" },
   { text: "rewrite this intro in my writing style.", model: "DeepSeek" },
   { text: "remember that I like short sentences.", model: "Hy4 Flash" },
-  { text: "plan my week around what's still open.", model: "Claude" },
 ];
 
-const WAIT = 900;
-const HOLD = 1900;
-const PRESS = 180;
-
-const START = { index: 0, typed: 0, pressed: false };
+const TYPE = 48;
+const DELETE = 18;
+const HOLD = 2200;
+const PAUSE = 400;
 
 export function ChatBox() {
-  const reduced = useReducedMotion();
-  const [state, setState] = useState(START);
+  const [state, setState] = useState({ index: 0, typed: 0, deleting: false });
+  const [stopped, setStopped] = useState(false);
 
-  // Each state schedules the next one: wait, type, hold, press, clear.
+  // Each state schedules the next one: type, hold, delete, pause.
   useEffect(() => {
-    if (reduced) return;
-    const { index, typed, pressed } = state;
-    const { length } = COMMANDS[index].text;
+    if (stopped) return;
+    const { index, typed, deleting } = state;
+    const full = COMMANDS[index].text.length;
 
     let delay: number;
     let next: typeof state;
-    if (pressed) {
-      delay = PRESS;
-      next = { index: (index + 1) % COMMANDS.length, typed: 0, pressed: false };
-    } else if (typed === length) {
+    if (deleting) {
+      delay = DELETE;
+      next =
+        typed > 1
+          ? { index, typed: typed - 1, deleting: true }
+          : { index: (index + 1) % COMMANDS.length, typed: 0, deleting: false };
+    } else if (typed === full) {
       delay = HOLD;
-      next = { index, typed, pressed: true };
+      next = { index, typed: typed - 1, deleting: true };
     } else {
-      delay = typed === 0 ? WAIT : 40 + Math.random() * 40;
-      next = { index, typed: typed + 1, pressed: false };
+      delay = typed === 0 ? PAUSE : TYPE;
+      next = { index, typed: typed + 1, deleting: false };
     }
 
     const timer = setTimeout(() => setState(next), delay);
     return () => clearTimeout(timer);
-  }, [state, reduced]);
+  }, [state, stopped]);
 
-  const { text, model } = COMMANDS[reduced ? 0 : state.index];
-  const typed = reduced ? text.length : state.typed;
-  const complete = typed === text.length;
+  const { text, model } = COMMANDS[state.index];
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none select-none rounded-[14px] border border-line bg-chat p-5 text-left"
-    >
-      <div className="min-h-[104px] text-[18px] leading-normal text-ink sm:text-[20px]">
-        Hey aegos, {text.slice(0, typed)}
-        {!reduced && <span className="absolute mt-[0.2em] h-[1.15em] w-[2px] bg-accent" />}
-        {/* The untyped rest holds its place, so words never jump to the next line. */}
-        <span className="invisible">{text.slice(typed)}</span>
-      </div>
-      <div className="mt-4 flex items-center gap-x-4 whitespace-nowrap text-[15px] text-ink-2 sm:gap-x-5">
-        <span className="text-[20px] leading-none">+</span>
-        <span className="inline-flex items-center gap-1.5">
-          15 files <Chevron />
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          {model} <Chevron />
-        </span>
-        <span
-          className={`ml-auto flex size-9 shrink-0 items-center justify-center rounded-[10px] transition duration-150 ${
-            complete ? "bg-btn text-[#111]" : "bg-[#4a4a4a] text-ink"
-          } ${state.pressed && !reduced ? "scale-[0.86]" : ""}`}
-        >
-          <ArrowUp />
-        </span>
+    <div className="box">
+      <textarea
+        aria-label="Message aegos"
+        placeholder={stopped ? PREFIX : PREFIX + text.slice(0, state.typed)}
+        onFocus={() => setStopped(true)}
+      />
+      <div className="bar">
+        <button type="button">+</button>
+        <button type="button">15 files ⌄</button>
+        <button type="button">{model} ⌄</button>
+        <button type="button" className="send" aria-label="Send">
+          ↑
+        </button>
       </div>
     </div>
   );
